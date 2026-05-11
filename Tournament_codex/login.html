@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Login — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(62, 197, 255, .25), transparent 50%), 
+                        radial-gradient(circle at 80% 70%, rgba(91, 140, 255, .25), transparent 50%);
+            z-index: 0;
+        }
+
+        .card {
+            background: rgba(19, 36, 74, .85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 0 40px rgba(62, 197, 255, .25);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        h1 + h1 {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin: 14px 0 6px;
+        }
+
+        input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link {
+            color: var(--primary);
+            font-size: 12px;
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin: 18px 0;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .social button {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .foot {
+            text-align: center;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome Back,</h1>
+        <h1>Hacker!</h1>
+
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="email@example.com" required>
+
+            <div class="row" style="margin-top:14px">
+                <label style="margin:0">Password</label>
+                <button type="button" class="link">Forgot Password?</button>
+            </div>
+            <input type="password" id="password" placeholder="••••••••" required style="margin-top:6px">
+
+            <button type="submit" class="btn" id="loginBtn">LOGIN</button>
+        </form>
+
+        <div class="divider">Or Login With</div>
+
+        <div class="social">
+            <button title="Login with Google">G</button>
+            <button title="Login with GitHub">⌥</button>
+        </div>
+
+        <p class="foot">
+            New here? 
+            <a href="signup.html" style="color:var(--primary); font-weight:600; text-decoration:none;">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('loginBtn');
+            btn.innerText = "AUTHENTICATING...";
+            btn.disabled = true;
+
+            // Small delay to simulate server-side check
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 800);
+        };
+    </script>
+</body>
+</html>

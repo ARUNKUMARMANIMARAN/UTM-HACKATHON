@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Sign Up — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 36px;
+            width: 100%;
+            max-width: 680px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .role {
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            cursor: pointer;
+            font-size: 11px;
+            transition: .2s;
+        }
+
+        .role.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(62, 197, 255, .1);
+            box-shadow: 0 0 20px rgba(62, 197, 255, .3);
+        }
+
+        .role .icon {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .foot {
+            text-align: center;
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Start Your First</h1>
+        <h1>Hackathon Journey.</h1>
+
+        <form id="signupForm" class="grid">
+            <div>
+                <label for="name">Full Name</label>
+                <input id="name" type="text" placeholder="Arun Kumar" required>
+            </div>
+            <div>
+                <label for="email">Email Address</label>
+                <input id="email" type="email" placeholder="arun@example.com" required>
+            </div>
+            <div>
+                <label for="password">Create Password</label>
+                <input id="password" type="password" placeholder="••••••••" required>
+            </div>
+            <div>
+                <label for="confirm">Confirm Password</label>
+                <input id="confirm" type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="full">
+                <label>Select Your Role</label>
+                <div class="roles" id="roles">
+                    <div class="role active" data-role="Developer">
+                        <span class="icon">💻</span>Developer
+                    </div>
+                    <div class="role" data-role="Designer">
+                        <span class="icon">🎨</span>Designer
+                    </div>
+                    <div class="role" data-role="Researcher">
+                        <span class="icon">🔬</span>Researcher
+                    </div>
+                    <div class="role" data-role="Marketer">
+                        <span class="icon">📣</span>Marketer
+                    </div>
+                    <div class="role" data-role="Pitcher">
+                        <span class="icon">🎤</span>Pitcher
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn full">Create Your Squad Account</button>
+        </form>
+
+        <p class="foot">
+            Already have an account? 
+            <a href="login.html" style="color:var(--primary); font-weight:600; text-decoration:none;">Login</a>
+        </p>
+    </div>
+
+    <script>
+        // Role Selection Logic
+        document.querySelectorAll('.role').forEach(r => {
+            r.onclick = () => {
+                document.querySelectorAll('.role').forEach(x => x.classList.remove('active'));
+                r.classList.add('active');
+            };
+        });
+
+        // Form Validation and Redirect
+        document.getElementById('signupForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const pass = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm').value;
+
+            if (pass !== confirm) {
+                alert("Passwords do not match! Please try again.");
+                return;
+            }
+
+            // If success, redirect to login
+            alert("Account created successfully!");
+            window.location.href = 'login.html';
+        };
+    </script>
+</body>
+</html>

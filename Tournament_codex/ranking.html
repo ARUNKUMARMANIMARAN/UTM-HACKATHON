@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Ranking — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --gold: #f1c40f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 0.9;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+        }
+
+        .muted { color: var(--muted); }
+
+        /* Button Toggle Styling */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Table Card */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead {
+            background: var(--bg2);
+            color: var(--muted);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px 24px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 18px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .rank-num { font-weight: 800; color: var(--primary); font-size: 16px; }
+        .xp-text { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-weight: 700; }
+        .first-place { color: var(--gold) !important; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            place-items: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            width: 90%;
+            max-width: 450px;
+        }
+        .input {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text);
+            width: 100%;
+            margin-top: 8px;
+            outline: none;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="war.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html" class="active"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <div class="header-row">
+                <div>
+                    <h1 style="font-size: 32px; margin-bottom: 8px;">Global Ranking 🏅</h1>
+                    <p class="muted">Live leaderboard · updated every 5 min</p>
+                </div>
+                <button class="btn" onclick="openModal()">+ ADD RANKING</button>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" id="bT">TEAMS</button>
+                <button class="btn-outline" id="bH">HACKERS</button>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Wins</th>
+                            <th style="text-align: right;">XP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="rankModal">
+        <div class="modal-card">
+            <h2 style="margin-bottom: 24px;">Add New Entry</h2>
+            <form id="rankForm">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category" class="input" style="appearance: none;">
+                        <option value="teams">Teams</option>
+                        <option value="hackers">Hackers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="name" class="input" placeholder="e.g. Cyber Squad" required>
+                </div>
+                <div class="form-group">
+                    <label>Wins</label>
+                    <input type="number" id="wins" class="input" placeholder="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Total XP</label>
+                    <input type="number" id="xp" class="input" placeholder="0" required>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 30px;">
+                    <button type="button" class="btn-outline" style="flex: 1" onclick="closeModal()">CANCEL</button>
+                    <button type="submit" class="btn" style="flex: 2">UPDATE BOARD</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const teams = [
+            { n: "Null Pointer", w: 14, xp: 18420 },
+            { n: "Byte Force", w: 12, xp: 16800 },
+            { n: "Quantum Leap", w: 11, xp: 15200 },
+            { n: "Zero Knowledge", w: 7, xp: 12480 },
+            { n: "Hex Hunters", w: 6, xp: 10900 }
+        ];
+
+        const hackers = [
+            { n: "Maya R.", w: 9, xp: 9120 },
+            { n: "Kenji T.", w: 8, xp: 8640 },
+            { n: "Arun K.", w: 7, xp: 7820 },
+            { n: "Lina S.", w: 6, xp: 6900 },
+            { n: "Dax P.", w: 5, xp: 5840 }
+        ];
+
+        let currentView = 'teams';
+
+        const render = (data) => {
+            // Sort by XP descending before rendering
+            data.sort((a, b) => b.xp - a.xp);
+            const tbody = document.getElementById('tb');
+            tbody.innerHTML = data.map((x, i) => `
+                <tr>
+                    <td class="rank-num ${i === 0 ? 'first-place' : ''}">#${i + 1}</td>
+                    <td style="font-weight: 600;">${x.n}</td>
+                    <td>${x.w}</td>
+                    <td style="text-align: right;" class="xp-text ${i === 0 ? 'first-place' : ''}">
+                        ${x.xp.toLocaleString()}
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        render(teams);
+
+        const btnT = document.getElementById('bT');
+        const btnH = document.getElementById('bH');
+
+        btnT.onclick = () => {
+            currentView = 'teams';
+            render(teams);
+            btnT.className = 'btn';
+            btnH.className = 'btn-outline';
+        };
+
+        btnH.onclick = () => {
+            currentView = 'hackers';
+            render(hackers);
+            btnH.className = 'btn';
+            btnT.className = 'btn-outline';
+        };
+
+        // Modal Logic
+        function openModal() { document.getElementById('rankModal').style.display = 'grid'; }
+        function closeModal() { document.getElementById('rankModal').style.display = 'none'; }
+
+        document.getElementById('rankForm').onsubmit = (e) => {
+            e.preventDefault();
+            const cat = document.getElementById('category').value;
+            const newItem = {
+                n: document.getElementById('name').value,
+                w: parseInt(document.getElementById('wins').value),
+                xp: parseInt(document.getElementById('xp').value)
+            };
+
+            if (cat === 'teams') {
+                teams.push(newItem);
+                if (currentView === 'teams') render(teams);
+            } else {
+                hackers.push(newItem);
+                if (currentView === 'hackers') render(hackers);
+            }
+
+            closeModal();
+            e.target.reset();
+        };
+    </script>
+</body>
+</html>

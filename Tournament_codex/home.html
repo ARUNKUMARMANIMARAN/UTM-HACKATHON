@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Home — Tournament Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --accent-gold: #f5a623;
+            --red: #ff4b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Top Right Profile & Logout */
+        .header-actions {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg2);
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .user-profile-trigger:hover {
+            border-color: var(--primary);
+            background: var(--card);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--grad);
+            border-radius: 10px;
+            color: #001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .user-rank {
+            font-size: 11px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(255, 75, 75, 0.05);
+        }
+
+        .muted { color: var(--muted); }
+
+        /* Card System */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(62, 197, 255, 0.15);
+        }
+
+        /* Badges & Buttons */
+        .badge {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .hack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        @media (max-width: 992px) {
+            .header-actions { position: static; margin-bottom: 32px; justify-content: flex-end; }
+        }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html" class="active"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="warroom.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <div class="header-actions">
+                <div class="user-profile-trigger">
+                    <div class="user-info">
+                        <span class="user-name">Arun Kumar</span>
+                        <span class="user-rank">Rank #14</span>
+                    </div>
+                    <div class="user-avatar">A</div>
+                </div>
+                <a href="login.html" class="btn-logout">
+                    <span>🚪</span> Logout
+                </a>
+            </div>
+
+            <h1 style="font-size: 32px; margin-bottom: 8px;">Welcome back, Arun 👋</h1>
+            <p class="muted" style="margin-bottom: 40px;">Your next big hack is waiting. Check your stats and squads.</p>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <div class="muted" style="font-size: 12px; font-weight: 600;">EXPERIENCE POINTS</div>
+                    <div style="font-size: 32px; font-weight: 800; color: var(--primary); margin-top: 8px;">2,480 XP</div>
+                </div>
+                <div class="card">
+                    <div class="muted" style="font-size: 12px; font-weight: 600;">GLOBAL RANK</div>
+                    <div style="font-size: 32px; font-weight: 800; margin-top: 8px;">#14</div>
+                </div>
+                <div class="card">
+                    <div class="muted" style="font-size: 12px; font-weight: 600;">TOTAL WINS</div>
+                    <div style="font-size: 32px; font-weight: 800; margin-top: 8px;">7</div>
+                </div>
+                <div class="card">
+                    <div class="muted" style="font-size: 12px; font-weight: 600;">ACTIVE TEAMS</div>
+                    <div style="font-size: 32px; font-weight: 800; margin-top: 8px;">2</div>
+                </div>
+            </div>
+
+            <h2>Recommended Hackathons</h2>
+            <div class="hack-grid">
+                <div class="card">
+                    <span class="badge">CTF</span>
+                    <h3 style="margin: 16px 0 8px;">CyberSprint 2026</h3>
+                    <p class="muted" style="font-size: 14px; line-height: 1.5;">May 24 · Online · $5K Prize Pool</p>
+                    <button class="btn" style="margin-top: 20px;">Join Squad</button>
+                </div>
+                <div class="card">
+                    <span class="badge">AI</span>
+                    <h3 style="margin: 16px 0 8px;">Innovathon AI</h3>
+                    <p class="muted" style="font-size: 14px; line-height: 1.5;">Jun 12 · Hybrid · $10K Prize Pool</p>
+                    <button class="btn" style="margin-top: 20px;">Join Squad</button>
+                </div>
+                <div class="card">
+                    <span class="badge">Web3</span>
+                    <h3 style="margin: 16px 0 8px;">ChainHack</h3>
+                    <p class="muted" style="font-size: 14px; line-height: 1.5;">Jun 28 · Online · $8K Prize Pool</p>
+                    <button class="btn" style="margin-top: 20px;">Join Squad</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

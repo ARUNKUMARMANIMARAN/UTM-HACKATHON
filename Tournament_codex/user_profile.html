@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — Hack Forge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --accent-blue-active: #152b46; /* Matching the sidebar active state from your reference */
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --accent-gold: #f1c40f;
+            --accent-green: #2ecc71;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling (Exact Match to home.html) */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Profile Specific Styles */
+        .header-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .avatar-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #001;
+            box-shadow: 0 0 15px rgba(62, 197, 255, 0.4);
+        }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .stats-bar {
+            display: flex;
+            border-top: 1px solid var(--border);
+            margin-top: 30px;
+            padding-top: 25px;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-val { display: block; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+
+        /* Progress Bar */
+        .progress-container { margin-top: 15px; }
+        .progress-bar { width: 100%; height: 8px; background: var(--bg); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 65%; }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); display: none; align-items: center;
+            justify-content: center; z-index: 1000;
+        }
+        .modal-form { background: var(--card); padding: 30px; border-radius: 15px; width: 350px; border: 1px solid var(--primary); }
+        .modal-form input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: 1px solid var(--border); background: var(--bg); color: white; outline: none; }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .grid-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="war.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html" class="active"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Forge Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Project Budget</a>
+        </aside>
+
+        <main class="main">
+            <div class="header-card">
+                <div class="avatar-box">A</div>
+                <div style="flex: 1;">
+                    <h1 id="userName" style="font-size: 32px; margin-bottom: 8px;">Arun Kumar</h1>
+                    <p class="muted">"Security-by-design & Web Tech enthusiast."</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <span style="font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--primary); color: var(--primary);">FINAL YEAR</span>
+                        <span style="font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--accent-gold); color: var(--accent-gold);">CTF PLAYER</span>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn" onclick="openModal()">✨ Edit Profile</button>
+                    <button class="btn btn-outline" onclick="alert('Link Copied!')">Copy Link</button>
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="section-card">
+                    <h2 style="font-size: 18px; border: none; margin-bottom: 15px;">Learning Journey</h2>
+                    <div class="progress-container">
+                        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+                            <span>Web Technology Mastery</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="progress-container" style="margin-top: 25px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+                            <span>Cybersecurity (CTF)</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 70%; background: var(--accent-gold);"></div></div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2 style="font-size: 18px; border: none; margin-bottom: 15px;">Affiliations</h2>
+                    <p class="muted" style="font-size: 14px;">FSKTM, Universiti Tun Hussein Onn Malaysia (UTHM)</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-form">
+            <h2 style="color: var(--primary); margin-bottom: 10px; border: none;">Edit Profile</h2>
+            <input type="text" id="nameIn" placeholder="Full Name">
+            <input type="text" id="userIn" placeholder="Username">
+            <button class="btn" style="width: 100%;" onclick="save()">Save Changes</button>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { 
+            document.getElementById('editModal').style.display = 'flex'; 
+            document.getElementById('nameIn').value = document.getElementById('userName').innerText;
+        }
+        function closeModal() { document.getElementById('editModal').style.display = 'none'; }
+        function save() {
+            const val = document.getElementById('nameIn').value;
+            if(val) document.getElementById('userName').innerText = val;
+            closeModal();
+        }
+    </script>
+</body>
+</html>

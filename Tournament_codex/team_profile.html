@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Team Profile — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --accent-gold: #f5a623;
+            --green: #22c55e;
+            --red: #ff4b4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout (Synced with home.html) */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling (Synced with home.html) */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .muted { color: var(--muted); }
+
+        /* Team Banner */
+        .team-banner {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-identity {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .team-logo-square {
+            width: 80px;
+            height: 80px;
+            background: var(--bg);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Card System */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-danger { background: transparent; border: 1px solid rgba(255, 75, 75, 0.3); color: var(--red); }
+        .btn-solid-red { background: var(--red); color: white; }
+        .btn:hover { opacity: 0.8; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            margin: 8px 0 20px;
+            outline: none;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html" class="active"><span>🛡️</span> Team Profile</a>
+            <a href="war.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <div class="team-banner">
+                <div class="team-identity">
+                    <div class="team-logo-square">Ω</div>
+                    <div>
+                        <h1 id="display-team-name" style="font-size: 28px; margin-bottom: 4px;">Team Omega</h1>
+                        <p id="display-tagline" class="muted" style="margin-bottom: 12px;">"Zero to hero — built from scratch."</p>
+                        <div>
+                            <span class="badge">Cybersecurity</span>
+                            <span class="badge">UTM</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline" onclick="openModal('editModal')">Edit Team</button>
+                    <button class="btn btn-danger" onclick="openModal('leaveModal')">Leave</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                <section>
+                    <h2>Squad Members</h2>
+                    <div class="card">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 40px; height: 40px; background: var(--primary); border-radius: 50%; color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800;">A</div>
+                                <div>
+                                    <div style="font-weight: 600;">Arun Kumar</div>
+                                    <div class="muted" style="font-size: 12px;">Lead Developer</div>
+                                </div>
+                            </div>
+                            <span class="badge" style="border-color: var(--accent-gold); color: var(--accent-gold);">Captain</span>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Quick Stats</h2>
+                    <div class="card">
+                        <div class="muted" style="font-size: 11px; text-transform: uppercase;">Win Rate</div>
+                        <div style="font-size: 24px; font-weight: 800; color: var(--green); margin-top: 4px;">75%</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <h3 style="margin-bottom: 20px;">Edit Squad Details</h3>
+            <form id="editTeamForm">
+                <label class="muted" style="font-size: 12px;">TEAM NAME</label>
+                <input type="text" id="input-team-name" class="form-input" value="Team Omega">
+                
+                <label class="muted" style="font-size: 12px;">TAGLINE</label>
+                <input type="text" id="input-tagline" class="form-input" value="Zero to hero — built from scratch.">
+                
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal('editModal')">Cancel</button>
+                    <button type="submit" class="btn" style="flex:1">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="leaveModal">
+        <div class="modal-card">
+            <h3 style="margin-bottom: 12px; color: var(--red);">Leave Team?</h3>
+            <p class="muted" style="font-size: 14px; line-height: 1.5; margin-bottom: 24px;">Are you sure you want to leave <strong>Team Omega</strong>? You will lose access to the team's war room and active tasks.</p>
+            <div style="display: flex; gap: 12px;">
+                <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal('leaveModal')">Stay</button>
+                <button type="button" class="btn btn-solid-red" style="flex:1" onclick="confirmLeave()">Leave Team</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Handle Edit Form
+        document.getElementById('editTeamForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('display-team-name').innerText = document.getElementById('input-team-name').value;
+            document.getElementById('display-tagline').innerText = document.getElementById('input-tagline').value;
+            closeModal('editModal');
+        });
+
+        // Handle Leave Confirmation
+        function confirmLeave() {
+            alert("You have left the team.");
+            closeModal('leaveModal');
+            // Add redirection logic here if needed
+        }
+
+        // Close modals when clicking outside the card
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

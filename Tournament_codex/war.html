@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>War Room — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --accent-gold: #f5a623;
+            --green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling (Synced with home.html) */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Top User Profile */
+        .top-profile {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg2);
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--grad);
+            border-radius: 8px;
+            color: #001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .user-meta { text-align: right; }
+        .user-name { font-size: 13px; font-weight: 700; display: block; }
+        .user-rank { font-size: 11px; color: var(--accent-gold); font-weight: 600; }
+
+        .muted { color: var(--muted); }
+
+        /* Card System */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            position: relative;
+        }
+
+        /* War Room Specifics */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+        }
+
+        #msgs {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 8px;
+        }
+
+        /* Custom Scrollbar for Chat */
+        #msgs::-webkit-scrollbar { width: 4px; }
+        #msgs::-webkit-scrollbar-track { background: transparent; }
+        #msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input:focus { border-color: var(--primary); }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 0 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .online-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="war.html" class="active"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Forge Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Project Budget</a>
+        </aside>
+
+        <main class="main">
+            <div class="top-profile">
+                <div class="user-meta">
+                    <span class="user-name">Arun Kumar</span>
+                    <span class="user-rank">Rank #14</span>
+                </div>
+                <div class="user-avatar">A</div>
+            </div>
+
+            <h1 style="font-size: 32px; margin-bottom: 8px;">⚔️ War Room — Zero Knowledge</h1>
+            <p class="muted" style="margin-bottom: 32px;">Amin · 47h 12m left</p>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+                <div class="card chat-container">
+                    <h3 style="margin-bottom: 16px; font-size: 18px;">Live Channel</h3>
+                    <div id="msgs"></div>
+                    <form id="f" class="chat-input-area">
+                        <input class="input" id="i" autocomplete="off" placeholder="Type a strategy message...">
+                        <button class="btn">Send</button>
+                    </form>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 16px; font-size: 16px;">Current Status</h3>
+                        <div class="status-item">
+                            <span class="muted">Challenges Solved</span>
+                            <b style="color: var(--primary)">7 / 12</b>
+                        </div>
+                        <div class="status-item">
+                            <span class="muted">Team Score</span>
+                            <b>2,480</b>
+                        </div>
+                        <div class="status-item">
+                            <span class="muted">Live Position</span>
+                            <b style="color: var(--accent-gold)">#14</b>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 16px; font-size: 16px;">Online Now</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                            <div><span class="online-dot" style="background: var(--green)"></span>Arun (Lead)</div>
+                            <div><span class="online-dot" style="background: var(--green)"></span>Sanpisen</div>
+                            <div><span class="online-dot" style="background: var(--green)"></span>Abdul</div>
+                            <div><span class="online-dot" style="background: var(--accent-gold)"></span>Adriana</div>
+                            <div><span class="online-dot" style="background: #444"></span>Amin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const seed = [
+            { u: "Abdul", t: "Got the RSA challenge — n is a smooth prime" },
+            { u: "Arun", t: "Nice. Pushing the API skeleton in 5" },
+            { u: "Sanpisen", t: "DB schema ready ✅" }
+        ];
+
+        const box = document.getElementById('msgs');
+        
+        const render = () => {
+            box.innerHTML = seed.map(m => `
+                <div style="background: var(--bg); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border)">
+                    <b style="color: var(--primary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">${m.u}</b>
+                    <div style="font-size: 14px; margin-top: 4px; line-height: 1.4;">${m.t}</div>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        };
+
+        render();
+
+        document.getElementById('f').onsubmit = e => {
+            e.preventDefault();
+            const i = document.getElementById('i');
+            if (!i.value.trim()) return;
+            
+            seed.push({ u: "You", t: i.value });
+            i.value = '';
+            render();
+        };
+    </script>
+</body>
+</html>

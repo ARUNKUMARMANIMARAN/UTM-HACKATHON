@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Budget — Micro-Grant Manager</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --glow: 0 0 15px rgba(62, 197, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .muted { color: var(--muted); }
+
+        /* Card System */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover { color: #ff6b6b; border-color: #ff6b6b; }
+
+        .input {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 8px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .input:focus { border-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡ Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="warroom.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html" class="active"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <h1 style="font-size: 26px; margin-bottom: 8px;">Project Budget</h1>
+            <p class="muted" style="margin-bottom: 20px;">Atomize your micro-grant. Stay lean. Save the rest.</p>
+
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 18px">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                        <div>
+                            <h3>🎁 Active Grant</h3>
+                            <div class="muted" style="font-size: 13px">Innovathon Prototype Fund</div>
+                        </div>
+                        <div style="text-align: right">
+                            <div style="font-size: 28px; font-weight: 800; color: var(--primary)">RM 200</div>
+                            <div class="badge">Awarded · 7 days ago</div>
+                        </div>
+                    </div>
+                    
+                    <div style="height: 10px; background: var(--bg2); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); display: flex">
+                        <div style="width: 35%; background: #3ec5ff" title="Hosting"></div>
+                        <div style="width: 20%; background: #5b8cff" title="API"></div>
+                        <div style="width: 15%; background: #9b6bff" title="Design"></div>
+                        <div style="width: 30%; background: var(--bg2)" title="Unallocated"></div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; font-size: 12px" id="alloc"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 6px">🔥 Burn Rate</h3>
+                    <div class="muted" style="font-size: 13px; margin-bottom: 14px">Spend velocity vs. project timeline.</div>
+                    <div style="font-size: 36px; font-weight: 800; color: #ff6b6b">RM 18.5/day</div>
+                    <div class="muted" style="font-size: 12px; margin-top: 4px">Sustainable target: RM 10/day</div>
+                    <div id="alert" style="margin-top: 14px; background: rgba(255,107,107,0.1); border: 1px solid #ff6b6b; color: #ffb3b3; padding: 10px 12px; border-radius: 8px; font-size: 13px">
+                        ⚠️ Burn rate 85% above target. Switch from paid OpenAI API to open-source Llama to save ~RM 60.
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px">
+                <div class="card">
+                    <h3 style="margin-bottom: 6px">⚛️ Atomize Budget</h3>
+                    <div class="muted" style="font-size: 13px; margin-bottom: 14px">Allocate every Ringgit before you spend it.</div>
+                    <div id="lines" style="display: flex; flex-direction: column; gap: 10px"></div>
+                    
+                    <div style="display: flex; gap: 8px; margin-top: 14px">
+                        <input class="input" id="cat" placeholder="Category (e.g. Domain)" style="flex: 2">
+                        <input class="input" id="amt" type="number" placeholder="RM" style="flex: 1">
+                        <button class="btn" onclick="addLine()">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 6px">🏆 Savings Milestones</h3>
+                    <div class="muted" style="font-size: 13px; margin-bottom: 14px">Gamified rewards for not spending.</div>
+                    <div id="ms" style="display: flex; flex-direction: column; gap: 10px"></div>
+                    
+                    <div style="margin-top: 16px; padding: 14px; background: var(--bg2); border: 1px dashed var(--primary); border-radius: 8px; text-align: center">
+                        <div class="muted" style="font-size: 12px">Next Hack Fund</div>
+                        <div style="font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 4px">RM 215</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Allocation Legend Rendering
+        const allocLegend = [
+            ["Hosting", "RM 70", "#3ec5ff"],
+            ["API", "RM 40", "#5b8cff"],
+            ["Design", "RM 30", "#9b6bff"],
+            ["Free", "RM 60", "var(--muted)"]
+        ];
+
+        document.getElementById('alloc').innerHTML = allocLegend.map(a => `
+            <div>
+                <span style="display: inline-block; width: 8px; height: 8px; background: ${a[2]}; border-radius: 2px; margin-right: 6px"></span>
+                ${a[0]} · <b>${a[1]}</b>
+            </div>
+        `).join('');
+
+        // Budget Line Item Logic
+        let lines = [
+            ["Cloud hosting (Vercel)", 70],
+            ["LLM API credits", 40],
+            ["Figma Pro (1 mo)", 15],
+            ["Domain name", 15],
+        ];
+
+        function render() {
+            const total = lines.reduce((a, b) => a + b[1], 0);
+            document.getElementById('lines').innerHTML = lines.map((l, i) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg2); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px">
+                    <div style="font-size: 14px">${l[0]}</div>
+                    <div style="display: flex; gap: 10px; align-items: center">
+                        <span style="color: var(--primary); font-family: monospace">RM ${l[1]}</span>
+                        <button class="btn-outline" style="padding: 4px 8px; font-size: 11px" onclick="del(${i})">✕</button>
+                    </div>
+                </div>
+            `).join('') + `
+                <div style="margin-top: 8px; text-align: right; font-size: 13px" class="muted">
+                    Allocated: <b style="color: var(--primary)">RM ${total}</b> / RM 200
+                </div>`;
+        }
+
+        function addLine() {
+            const c = document.getElementById('cat').value.trim();
+            const a = +document.getElementById('amt').value;
+            if (!c || !a) return;
+            lines.push([c, a]);
+            document.getElementById('cat').value = '';
+            document.getElementById('amt').value = '';
+            render();
+        }
+
+        function del(i) {
+            lines.splice(i, 1);
+            render();
+        }
+
+        // Savings Milestones Rendering
+        const ms = [
+            ["✅ Used open-source library", "+RM 50", "done"],
+            ["✅ Chose free tier hosting", "+RM 80", "done"],
+            ["✅ Skipped paid icon pack", "+RM 25", "done"],
+            ["⏳ Find sponsor for API costs", "+RM 60", "pending"],
+        ];
+
+        document.getElementById('ms').innerHTML = ms.map(m => `
+            <div style="display: flex; justify-content: space-between; background: var(--bg2); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; ${m[2] === 'done' ? 'border-left: 3px solid #3ec5ff' : 'opacity: 0.7'}">
+                <span style="font-size: 13px">${m[0]}</span>
+                <span style="color: ${m[2] === 'done' ? 'var(--primary)' : 'var(--muted)'}; font-family: monospace; font-weight: 700">${m[1]}</span>
+            </div>
+        `).join('');
+
+        render();
+    </script>
+</body>
+</html>

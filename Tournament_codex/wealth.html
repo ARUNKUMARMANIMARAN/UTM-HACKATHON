@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Wealth — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --glow: 0 0 15px rgba(62, 197, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dashboard Layout */
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .muted { color: var(--muted); }
+
+        /* Card System */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 20, 40, 0.85);
+            backdrop-filter: blur(8px);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 20px;
+            width: 400px;
+            box-shadow: var(--glow);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-card h2 { margin-bottom: 8px; color: var(--primary); }
+        
+        .form-group { margin-top: 20px; }
+        .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            outline: none;
+        }
+
+        .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+        .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <h2 id="modalTitle">Action Required</h2>
+            <p id="modalDesc" class="muted" style="font-size: 14px;"></p>
+            
+            <form id="resilienceForm">
+                <div class="form-group">
+                    <label>Amount (RM)</label>
+                    <input type="number" id="formAmount" placeholder="e.g. 150">
+                </div>
+                <div class="form-group">
+                    <label>Destination Account</label>
+                    <select>
+                        <option>ASB / Amanah Saham</option>
+                        <option>Emergency Savings Vault</option>
+                        <option>Skill Reinvestment Fund</option>
+                        <option>Tabung Haji</option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn" style="flex: 1" onclick="closeModal()">Confirm Action</button>
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡ Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="warroom.html"><span>⚔️</span> War Room</a>
+            <a href="tasks.html"><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href="performance.html"><span>📊</span> Performance</a>
+            <a href="wealth.html" class="active"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <h1 style="font-size: 26px; margin-bottom: 8px;">Financial Resilience</h1>
+            <p class="muted" style="margin-bottom: 20px;">Turn your prize money into long-term skill capital.</p>
+
+            <div class="card" style="margin-bottom: 18px">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+                    <div>
+                        <h3>Resilience Score</h3>
+                        <div class="muted" style="font-size: 13px">Based on % of winnings saved or reinvested in skills</div>
+                    </div>
+                    <div style="text-align: right">
+                        <div style="font-size: 42px; font-weight: 800; background: var(--grad); -webkit-background-clip: text; color: transparent" id="score">72</div>
+                        <div class="badge">Tier: Resilient</div>
+                    </div>
+                </div>
+
+                <div style="height: 14px; background: var(--bg2); border-radius: 8px; overflow: hidden; border: 1px solid var(--border)">
+                    <div id="meter" style="height: 100%; width: 0; background: var(--grad); box-shadow: var(--glow); transition: width 1.2s"></div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px">
+                    <div style="background: var(--bg2); padding: 12px; border-radius: 8px; border: 1px solid var(--border)">
+                        <div class="muted" style="font-size: 12px">💰 Total Earned</div>
+                        <div style="font-size: 20px; font-weight: 700; margin-top: 4px">RM 3,800</div>
+                    </div>
+                    <div style="background: var(--bg2); padding: 12px; border-radius: 8px; border: 1px solid var(--border)">
+                        <div class="muted" style="font-size: 12px">🏦 Saved / Invested</div>
+                        <div style="font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--primary)">RM 2,750</div>
+                    </div>
+                    <div style="background: var(--bg2); padding: 12px; border-radius: 8px; border: 1px solid var(--border)">
+                        <div class="muted" style="font-size: 12px">🔥 Spent</div>
+                        <div style="font-size: 20px; font-weight: 700; margin-top: 4px; color: #ff6b6b">RM 1,050</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px">
+                <div class="card">
+                    <h3 style="margin-bottom: 6px">🧭 Active Guidance</h3>
+                    <div class="muted" style="font-size: 13px; margin-bottom: 14px">Smart nudges based on your current balance.</div>
+                    <div id="nudges" style="display: flex; flex-direction: column; gap: 10px"></div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 6px">🎯 Skill → Market Value</h3>
+                    <div class="muted" style="font-size: 13px; margin-bottom: 14px">What your earned badges are worth in the job market.</div>
+                    <div id="skills" style="display: flex; flex-direction: column; gap: 10px"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const scoreValue = 72;
+        setTimeout(() => {
+            document.getElementById('meter').style.width = scoreValue + '%';
+        }, 150);
+
+        // MODAL LOGIC
+        function openModal(type, amount) {
+            const overlay = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const desc = document.getElementById('modalDesc');
+            const input = document.getElementById('formAmount');
+
+            overlay.style.display = 'flex';
+            input.value = amount;
+
+            if(type === 'Apply') {
+                title.innerText = "Apply for Asset Transfer";
+                desc.innerText = "Secure your winnings by moving them into a long-term Malaysian saving vehicle.";
+            } else if (type === 'Invest') {
+                title.innerText = "Skill Reinvestment";
+                desc.innerText = "Use your prize capital to acquire high-value certifications and increase your market value.";
+            } else {
+                title.innerText = "Financial Review";
+                desc.innerText = "Reviewing duplicate expenses to increase your monthly resilience surplus.";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        const nudges = [
+            ["You have RM 500 from your last win.", "Move RM 150 → ASB / Emergency Fund", "Apply", 150],
+            ["Subscription overlap detected.", "Cancel duplicate AI API → save RM 45/mo", "Review", 45],
+            ["You're 1 course away from a 'Cloud' badge.", "Reinvest RM 120 in AWS cert → +RM 800 eligibility", "Invest", 120],
+        ];
+
+        document.getElementById('nudges').innerHTML = nudges.map(n => `
+            <div style="background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 12px 14px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+                <div>
+                    <div style="font-size: 13px; color: var(--muted)">${n[0]}</div>
+                    <div style="font-weight: 600; margin-top: 3px">${n[1]}</div>
+                </div>
+                <button class="btn" style="padding: 8px 14px; font-size: 12px" onclick="openModal('${n[2]}', ${n[3]})">${n[2]}</button>
+            </div>
+        `).join('');
+
+        const skillsData = [
+            ["🛡️ PHP Security", "Internships from", "RM 2,500/mo"],
+            ["⚛️ React Pro", "Freelance gigs", "RM 80/hr"],
+            ["🐍 ML Foundations", "Junior data roles", "RM 3,200/mo"],
+            ["🎨 UI/UX Design", "Project bounties", "RM 1,500+"],
+        ];
+
+        document.getElementById('skills').innerHTML = skillsData.map(s => `
+            <div style="background: var(--bg2); border: 1px solid var(--border); padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center">
+                <div>
+                    <div style="font-weight: 600; font-size: 14px">${s[0]}</div>
+                    <div class="muted" style="font-size: 12px">${s[1]}</div>
+                </div>
+                <div style="color: var(--primary); font-family: monospace; font-weight: 700">${s[2]}</div>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>

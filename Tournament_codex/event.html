@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Discovery — Hack Forge</title>
+    <style>
+        :root {
+            --bg: #0a1428;
+            --bg2: #0f1d3a;
+            --card: #13244a;
+            --border: #1f3566;
+            --text: #e6edff;
+            --muted: #8aa0c8;
+            --primary: #3ec5ff;
+            --grad: linear-gradient(135deg, #3ec5ff, #5b8cff);
+            --accent-gold: #f5a623;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .main {
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .muted { color: var(--muted); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            width: 300px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 24px;
+            transition: transform 0.2s;
+        }
+
+        .btn-add:hover { transform: translateY(-2px); }
+
+        .filter-row { display: flex; gap: 10px; margin-bottom: 32px; align-items: center; flex-wrap: wrap; }
+        .chip {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: rgba(62, 197, 255, 0.05);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .chip.active { border-color: var(--primary); color: var(--primary); background: rgba(62, 197, 255, 0.15); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(62, 197, 255, 0.1); }
+
+        .badge {
+            background: rgba(62, 197, 255, 0.1);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--grad);
+            color: #001;
+            border: 0;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        /* Modal Overlays */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open { display: flex; }
+        
+        .modal { 
+            background: var(--bg2); 
+            padding: 32px; 
+            border-radius: 16px; 
+            width: 450px; 
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text);
+            font-family: inherit;
+        }
+        .form-group textarea { height: 80px; resize: none; }
+        
+        .modal-footer { display: flex; gap: 12px; margin-top: 24px; }
+        .btn-cancel { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; flex: 1; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .app { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">⚡Hack Forge</div>
+            <a href="home.html"><span>🏠</span> Home</a>
+            <a href="onboarding_new.html"><span>📝</span> Skill Survey</a>
+            <a href="event.html" class="active"><span>🏆</span> Event</a>
+            <a href="squad_search.html"><span>👥</span> Squad Search</a>
+            <a href="team_profile.html"><span>🛡️</span> Team Profile</a>
+            <a href="war.html"><span>⚔️</span> War Room</a>
+            <a href=""><span>✅</span> Tasks</a>
+            <a href="user_profile.html"><span>👤</span> Profile</a>
+            <a href="chat.html"><span>💬</span> Chat</a>
+            <a href="ranking.html"><span>🏅</span> Ranking</a>
+            <a href=""><span>📊</span> Performance</a>
+            <a href="wealth.html"><span>💰</span> Wealth</a>
+            <a href="budget.html"><span>⚖️</span> Budget</a>
+        </aside>
+
+        <main class="main">
+            <header class="page-header">
+                <div>
+                    <h1 style="font-size: 32px; margin-bottom: 8px;">Event Discovery</h1>
+                    <p class="muted">Explore competitions matched to your skill level.</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search events...">
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-val" id="count-open">2</span><span class="stat-label">Open Now</span></div>
+                <div class="stat-card"><span class="stat-val" id="total-prizes">RM 23k</span><span class="stat-label">Total Prizes</span></div>
+                <div class="stat-card"><span class="stat-val">12</span><span class="stat-label">Beginner Friendly</span></div>
+            </div>
+
+            <button class="btn-add" onclick="openAddEventModal()">+ Create Event</button>
+
+            <div class="filter-row">
+                <span class="chip active" data-filter="all" data-group="type">All Types</span>
+                <span class="chip" data-filter="ctf" data-group="type">CTF</span>
+                <span class="chip" data-filter="innovathon" data-group="type">Innovathon</span>
+                <span class="chip" data-filter="ai/ml" data-group="type">AI/ML</span>
+                <span class="chip" data-filter="web dev" data-group="type">Web Dev</span>
+            </div>
+
+            <div class="grid" id="card-grid">
+                <div class="card" data-name="UTM Innovathon 2025" data-type="innovathon">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                        <span class="badge">FEATURED</span>
+                        <span style="color: var(--accent-gold); font-weight: 800;">RM 15k</span>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">UTM Innovathon 2025</h3>
+                    <p class="muted" style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Build innovative solutions for smart campus challenges. Mentors provided.</p>
+                    <div style="font-size: 12px; color: var(--primary); font-weight: 600;">📅 Jun 14 · 📍 Johor Bahru</div>
+                    <button class="btn-primary" onclick="openModal('UTM Innovathon')">Join Now</button>
+                </div>
+
+                <div class="card" data-name="CyberSec CTF Open" data-type="ctf">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                        <span class="badge" style="border-color: #ef4444; color: #ef4444; background: rgba(239, 68, 68, 0.1);">ENDS SOON</span>
+                        <span style="color: var(--accent-gold); font-weight: 800;">RM 8k</span>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">CyberSec CTF Open</h3>
+                    <p class="muted" style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Capture the Flag covering web exploitation and crypto.</p>
+                    <div style="font-size: 12px; color: var(--primary); font-weight: 600;">📅 May 12 · 🌐 Online</div>
+                    <button class="btn-primary" onclick="openModal('CyberSec CTF')">Join Now</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <h2 id="modal-title" style="margin-bottom: 16px;">Join Event</h2>
+            <p class="muted" style="font-size: 14px; margin-bottom: 24px;">Confirm your registration to start forming your squad.</p>
+            <button class="btn-primary" onclick="closeModal()">Confirm Registration</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="add-event-modal">
+        <div class="modal">
+            <h2 style="margin-bottom: 16px;">Create New Event</h2>
+            <p class="muted" style="font-size: 14px; margin-bottom: 24px;">Add your competition to the Hack Forge ecosystem.</p>
+            
+            <form id="add-event-form">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" id="event-name" placeholder="e.g. Asia Hack 2026" required>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="event-type">
+                        <option value="ctf">CTF</option>
+                        <option value="innovathon">Innovathon</option>
+                        <option value="ai/ml">AI/ML</option>
+                        <option value="web dev">Web Dev</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prize Pool (RM)</label>
+                    <input type="text" id="event-prize" placeholder="e.g. 5k" required>
+                </div>
+                <div class="form-group">
+                    <label>Date & Location</label>
+                    <input type="text" id="event-meta" placeholder="e.g. Aug 10 · Kuala Lumpur" required>
+                </div>
+                <div class="form-group">
+                    <label>Short Description</label>
+                    <textarea id="event-desc" placeholder="Briefly describe the challenge..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeAddEventModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="margin-top:0; flex: 1;">Publish Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const cardGrid = document.getElementById('card-grid');
+        const chips = document.querySelectorAll('.chip');
+        const addEventModal = document.getElementById('add-event-modal');
+        const addEventForm = document.getElementById('add-event-form');
+        
+        let activeFilters = { type: 'all' };
+
+        // Filtering Logic
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const group = chip.dataset.group;
+                document.querySelectorAll(`.chip[data-group="${group}"]`).forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                activeFilters[group] = chip.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener('input', () => applyFilters());
+
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase();
+            const allCards = document.querySelectorAll('.card');
+            allCards.forEach(card => {
+                const typeMatch = activeFilters.type === 'all' || card.dataset.type === activeFilters.type;
+                const searchMatch = card.dataset.name.toLowerCase().includes(query);
+                card.style.display = (typeMatch && searchMatch) ? 'block' : 'none';
+            });
+        }
+
+        // Modal Controls
+        function openModal(name) {
+            document.getElementById('modal-title').textContent = 'Join: ' + name;
+            document.getElementById('modal').classList.add('open');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+        function openAddEventModal() { addEventModal.classList.add('open'); }
+        function closeAddEventModal() { addEventModal.classList.remove('open'); }
+
+        // Form Handling: Add New Event
+        addEventForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('event-name').value;
+            const type = document.getElementById('event-type').value;
+            const prize = document.getElementById('event-prize').value;
+            const meta = document.getElementById('event-meta').value;
+            const desc = document.getElementById('event-desc').value;
+
+            const newCard = document.createElement('div');
+            newCard.className = 'card';
+            newCard.setAttribute('data-name', name);
+            newCard.setAttribute('data-type', type);
+            
+            newCard.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                    <span class="badge" style="border-color: var(--muted); color: var(--muted); background: transparent;">NEW</span>
+                    <span style="color: var(--accent-gold); font-weight: 800;">RM ${prize}</span>
+                </div>
+                <h3 style="margin-bottom: 8px;">${name}</h3>
+                <p class="muted" style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;">${desc}</p>
+                <div style="font-size: 12px; color: var(--primary); font-weight: 600;">📅 ${meta}</div>
+                <button class="btn-primary" onclick="openModal('${name}')">Join Now</button>
+            `;
+
+            cardGrid.prepend(newCard); // Add to top of grid
+            
+            // Update Stats
+            document.getElementById('count-open').textContent = document.querySelectorAll('.card').length;
+            
+            addEventForm.reset();
+            closeAddEventModal();
+            applyFilters();
+        });
+    </script>
+</body>
+</html>
